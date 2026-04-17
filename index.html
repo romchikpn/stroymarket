@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StroyMarket | Мамандар платформасы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #334155; }
+        .hero { background: #1e293b; color: white; padding: 40px 0; border-radius: 0 0 20px 20px; }
+        .master-card { border: none; border-radius: 15px; background: white; transition: 0.3s; height: 100%; }
+        .master-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .master-img { height: 100px; width: 100px; border-radius: 50%; object-fit: cover; margin-top: -50px; border: 5px solid white; background: #e2e8f0; }
+        .job-tag { background: #dbeafe; color: #1e40af; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+        .chat-box { height: 250px; overflow-y: auto; background: #f8fafc; border-radius: 10px; padding: 15px; border: 1px solid #e2e8f0; }
+        .card-header-img { height: 80px; background: #3b82f6; border-radius: 15px 15px 0 0; }
+    </style>
+</head>
+<body>
+
+<div class="hero text-center mb-5">
+    <div class="container">
+        <h2 class="fw-bold">🏗️ StroyMarket</h2>
+        <p class="opacity-75">Сапалы жөндеу үшін сенімді мамандар</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="row g-4" id="catalog"></div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card p-4 border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                <h5 class="fw-bold mb-3">Тапсырыс беру</h5>
+                <input type="text" id="tTitle" class="form-control mb-2" placeholder="Не істеу керек?">
+                <textarea id="tDesc" class="form-control mb-3" rows="2" placeholder="Сипаттамасы..."></textarea>
+                <button class="btn btn-primary w-100 fw-bold" onclick="alert('Өтінім жіберілді!')">Жіберу</button>
+            </div>
+
+            <div class="card p-4 border-0 shadow-sm" style="border-radius: 15px;">
+                <h5 class="fw-bold mb-3">Чат</h5>
+                <div class="chat-box mb-3" id="chat">
+                    <div class="text-center text-muted mt-5 small">Маманды таңдап, сөйлесуді бастаңыз</div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="msg" class="form-control" placeholder="Жазу...">
+                    <button class="btn btn-primary" onclick="send()">➡️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const masters = [
+        { name: "Бауыржан А.", job: "Электрик", price: "5,000₸", img: "https://avatar.iran.liara.run/public/job/operator/male" },
+        { name: "Серікбол О.", job: "Кафельші", price: "4,500₸/м2", img: "https://avatar.iran.liara.run/public/job/construction/male" },
+        { name: "Арман Қ.", job: "Сантехник", price: "6,000₸", img: "https://avatar.iran.liara.run/public/job/worker/male" },
+        { name: "Диас М.", job: "Маляр", price: "3,000₸/м2", img: "https://avatar.iran.liara.run/public/job/designer/male" }
+    ];
+
+    function show() {
+        document.getElementById('catalog').innerHTML = masters.map(m => `
+            <div class="col-md-6 mt-5">
+                <div class="card master-card text-center pb-3">
+                    <div class="card-header-img"></div>
+                    <img src="${m.img}" class="master-img mx-auto">
+                    <h5 class="fw-bold mt-2">${m.name}</h5>
+                    <div class="mb-2"><span class="job-tag">${m.job}</span></div>
+                    <p class="text-primary fw-bold">${m.price}</p>
+                    <div class="px-3">
+                        <button class="btn btn-outline-primary btn-sm w-100" onclick="start('${m.name}')">Сөйлесу</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function start(n) {
+        document.getElementById('chat').innerHTML = `<div class="p-2 bg-white rounded shadow-sm small mb-2"><b>Жүйе:</b> ${n} маманына қосылдыңыз.</div>`;
+    }
+
+    function send() {
+        let i = document.getElementById('msg');
+        let c = document.getElementById('chat');
+        if(i.value) {
+            c.innerHTML += `<div class="text-end mb-2"><span class="bg-primary text-white p-2 rounded d-inline-block small">${i.value}</span></div>`;
+            i.value = "";
+            c.scrollTop = c.scrollHeight;
+        }
+    }
+    show();
+</script>
+</body>
+</html>
